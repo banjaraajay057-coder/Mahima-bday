@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mahima ❤️</title>
+<style>
+body{margin:0;font-family:'Segoe UI';background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff;text-align:center;overflow-x:hidden}
+.page{display:none;padding:20px;min-height:100vh}
+#page1{display:block}
+h1{margin-top:30px;font-size:2em;text-shadow:2px 2px 5px #000}
+input{padding:12px;border-radius:25px;border:none;font-size:1.1em;text-align:center}
+button{padding:12px 25px;border:none;border-radius:25px;background:#fff;color:#ff4d6d;font-size:1.1em;cursor:pointer;margin:15px 10px}
+#countdown{font-size:1.6em;margin:15px 0;font-weight:bold}
+.secret-box{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:20px}
+.secret{width:120px;height:120px;background:rgba(255,255,255,0.3);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.8em;cursor:pointer;transition:0.4s;padding:5px;backdrop-filter:blur(5px)}
+.secret:hover{transform:scale(1.1)}
+.revealed{background:#fff;color:#ff4d6d}
+#final-msg{display:none;margin:30px 20px;padding:20px;font-size:1.3em;background:rgba(0,0,0,0.3);border-radius:20px;min-height:150px;white-space:pre-line;line-height:1.6}
+.balloon{position:fixed;bottom:-100px;font-size:2em;animation:fly 4s linear forwards}
+@keyframes fly{to{bottom:100vh;opacity:0}}
+img{width:80px;height:80px;border-radius:50%;margin-bottom:5px;border:2px solid #fff;object-fit:cover}
+.msg-box{margin:30px 15px;padding:20px;font-size:1.2em;background:rgba(0,0,0,0.25);border-radius:20px;line-height:1.8;text-align:left}
+.heart{font-size:3em;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#fireworks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.iloveyou{font-size:3em;margin:20px 0;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 10px #fff}to{text-shadow:0 0 30px #ff4d6d,0 0 40px #ff4d6d}}
+.big-heart{font-size:8em;animation:beat 1.2s infinite}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <div id="login">
+    <h1>Ye Mahima ke liye hai ❤️</h1>
+    <p>Naam likho aage badhne ke liye</p>
+    <input type="text" id="pass" placeholder="Naam yahan likho">
+    <br><button onclick="checkPass()">Kholo</button>
+    <p id="error" style="color:yellow"></p>
+  </div>
+
+  <div id="main" style="display:none">
+    <h1>🎈 Happy Birthday Mahima 🎈</h1>
+    <div id="countdown"></div>
+    <p>Har dabbe ko click karo... ek yaad khulegi ❤️</p>
+
+    <div class="secret-box">
+      <div class="secret" onclick="reveal(this,1)">?</div>
+      <div class="secret" onclick="reveal(this,2)">?</div>
+      <div class="secret" onclick="reveal(this,3)">?</div>
+      <div class="secret" onclick="reveal(this,4)">?</div>
+      <div class="secret" onclick="reveal(this,5)">?</div>
+    </div>
+
+    <div id="final-msg"></div>
+    <button id="nextBtn1" style="display:none" onclick="showPage(2)">Aage padho →</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1 class="heart">❤️</h1>
+  <h2>Kuch baatein jo kehni thi</h2>
+  <div class="msg-box">
+    Mahima,<br><br>
+    Pata hai sabse zyada kya yaad aata hai?<br>
+    Tumhara hasna. Tumhara gussa. Tumhara "kalu ruk ja" bolna.<br><br>
+    Hum alag ho gaye, ye baat aaj bhi chubhti hai.<br>
+    Par koi shikayat nahi hai. Bas shukriya hai ki tum meri zindagi me aayi thi.<br><br>
+    Main aaj bhi wahi hu. Tumhare liye dua karne wala.
+  </div>
+  <button onclick="showPage(3)">Aage →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1 class="heart">💌</h1>
+  <h2>Last Promise</h2>
+  <div class="msg-box">
+    Ye mera tumse aakhri wada hai Mahima,<br><br>
+    Chahe duniya idhar ki udhar ho jaye,<br>
+    Main tumhara bura kabhi nahi chahunga.<br><br>
+    Tum jahan bhi raho, jiske sath bhi raho,<br>
+    Hamesha khush raho.<br><br>
+    Bas itna yaad rakhna...<br>
+    Koi ek tha jo tumse behad pyar karta tha ❤️
+  </div>
+  <button onclick="showPage(4)">Last Page →</button>
+</div>
+
+<!-- PAGE 4 - ATISHBAZI WALA -->
+<div id="page4" class="page">
+  <canvas id="fireworks"></canvas>
+  <div style="position:relative;z-index:2;padding-top:80px">
+    <div class="big-heart">❤️</div>
+    <div class="iloveyou">I LOVE YOU</div>
+    <div class="iloveyou">I LOVE YOU MAHIMA</div>
+    <div style="font-size:1.2em;margin-top:30px">Hamesha ke liye... ❤️</div>
+    <button onclick="showPage(1)" style="margin-top:40px">Wapas Pehle Page pe</button>
+  </div>
+</div>
+
+<script>
+let count=0;
+const messages={
+1:{text:"M: Mahima jaisi muskurahat duniya me kahi nahi ❤️",img:"1.jpg"},
+2:{text:"A: Aaj bhi tumhari baaton ki kami lagti hai",img:"2.jpg"},
+3:{text:"H: Har 20 August ko tumhe yaad karunga",img:"3.jpg"},
+4:{text:"I: Izzat aur pyar aaj bhi wahi hai",img:"4.jpg"},
+5:{text:"MA: Tumse kiya tha PROMISE 2026 ka",img:"5.jpg"}
+};
+
+const finalText="Mahima,\n\nAlag ho gaye par tum aaj bhi meri sabse pyari dua ho.\nTumhari har yaad aaj bhi dil me zinda hai.\n\nTum jahan bhi raho, hamesha khush raho.\n\nHappy Birthday meri jaana ❤️\n- Tumhara wala";
+
+function checkPass(){
+  let val=document.getElementById('pass').value.toLowerCase();
+  if(val=="mahima"){
+    document.getElementById('login').style.display='none';
+    document.getElementById('main').style.display='block';
+  }else{document.getElementById('error').innerHTML="Galat naam hai jaanu"}
+}
+
+function reveal(el,num){
+  if(el.classList.contains('revealed')) return;
+  el.innerHTML=`<img src="${messages[num].img}">${messages[num].text}`;
+  el.classList.add('revealed');
+  createBalloon();
+  count++;
+  if(count==5){
+    typeWriter();
+    setTimeout(()=>{document.getElementById('nextBtn1').style.display='inline-block'},3000)
+  }
+}
+
+function typeWriter(){
+  let i=0;document.getElementById('final-msg').style.display='block';
+  let timer=setInterval(()=>{
+    document.getElementById('final-msg').innerHTML+=finalText.charAt(i);
+    i++;if(i>=finalText.length)clearInterval(timer)
+  },60)
+}
+
+function createBalloon(){
+  let b=document.createElement('div');b.className='balloon';b.innerHTML='🎈';
+  b.style.left=Math.random()*90+'vw';document.body.appendChild(b);setTimeout(()=>b.remove(),4000)
+}
+
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('page'+n).style.display='block';
+  window.scrollTo(0,0);
+  if(n==4){startFireworks()}
+}
+
+// FIREWORKS CODE
+function startFireworks(){
+  const canvas=document.getElementById('fireworks');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  let particles=[];
+  function createFirework(){
+    for(let i=0;i<50;i++){
+      particles.push({x:canvas.width/2,y:canvas.height/2,vx:(Math.random()-0.5)*8,vy:(Math.random()-0.5)*8,r:Math.random()*3+1,c:`hsl(${Math.random()*360},100%,50%)`,life:100})
+    }
+  }
+  function animate(){
+    ctx.fillStyle='rgba(0,0,0,0.1)';ctx.fillRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.life--;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<0)particles.splice(i,1)});
+    if(Math.random()<0.05)createFirework();
+    requestAnimationFrame(animate)
+  }
+  animate()
+}
+
+const bday=new Date("Aug 20, 2026 00:00:00").getTime();
+setInterval(()=>{
+  let gap=bday-new Date().getTime();
+  let d=Math.floor(gap/86400000),h=Math.floor((gap%86400000)/3600000);
+  let m=Math.floor((gap%3600000)/60000),s=Math.floor((gap%60000)/1000);
+  let el=document.getElementById("countdown");
+  if(el){el.innerHTML=`${d} Din ${h}h ${m}m ${s}s`;
+  if(gap<0){el.innerHTML="Aaj tumhara din hai Mahima! 🎂"}}
+},1000);
+</script>
+</body>
+</html>
